@@ -1,114 +1,110 @@
 # Relishing Roots
 
-A recipe site for family dishes and stories. Easily browse and search recipes with filters, view full recipe pages with the story, ingredients and steps, save your favorites and add your own recipes.
+A recipe site for family dishes and the stories behind them. Browse and search recipes with filters, open a full recipe page with the story, ingredients and steps, save your favorites and add your own.
 
-This is a frontend-only project. (see [Limitations](#limitations)).
+Built with plain HTML, CSS and JavaScript. There is no framework, no build step and no backend. Everything is saved in your browser.
 
 ## Screenshots
 
 | Home | Recipe page |
 | --- | --- |
-| ![Home page](public/ScreenShots/Home.png) | ![Recipe page](public/ScreenShots/Recipe.png) |
+| ![Home page](screenshots/Home.png) | ![Recipe page](screenshots/Recipe.png) |
 
 | Favorites | Add a recipe |
 | --- | --- |
-| ![Favorites page](public/ScreenShots/Favorites.png) | ![Add recipe form](public/ScreenShots/AddRecipe.png) |
+| ![Favorites page](screenshots/Favorites.png) | ![Add recipe form](screenshots/AddRecipe.png) |
 
 | Profile | Mobile view |
 | --- | --- |
-| ![Profile page](public/ScreenShots/Profile.png) | ![Mobile view](public/ScreenShots/MobileView.png) |
+| ![Profile page](screenshots/Profile.png) | ![Mobile view](screenshots/MobileView.png) |
+
+| Log in | Sign up |
+| --- | --- |
+| ![Log in page](screenshots/LogIn.png) | ![Sign up page](screenshots/SignUp.png) |
 
 ## Features
 
-- Browse a grid of recipe cards with a story and photo for each one
+- A grid of recipe cards, each with a photo and a short story
 - Filter by category (Breakfast, Dinner, Dessert, Seasonal) and search by title or category
 - Recipe pages with a large photo, the story, ingredients and steps
-- Favorites: tap the heart on any card or recipe page, then see them all on the Favorites page
-- Add a recipe with a title, category, description, story, ingredients, steps and an optional photo
-- Profile page with live counts (recipes added, favorites, categories)
-- Sign up / Log in screens (simulated, see below)
+- Favorites: tap the heart on a card or a recipe page, then find them all on the Favorites page
+- Add a recipe with a title, category, description, story, ingredients, steps and a photo
+- Profile page with live counts and an editable display name
+- Sign up and log in screens (simulated, see Limitations)
 - Responsive layout and fade-in-on-scroll animations
-
-## Tech
-
-React 19, Vite, Tailwind CSS v4, React Router.
+- Your recipes, favorites and login are still there after a refresh
 
 ## Getting started
 
-Make sure you have the latest Node.js LTS version.
+Open `index.html` in your browser. That is all.
 
-Install the dependencies
+If you prefer a local server, any static server works, for example the Live Server extension in VS Code, or:
+
 ```bash
-npm install
+python -m http.server 8000
 ```
 
-Start the development server
-```bash
-npm run dev
-```
-Then open the address printed by Vite (it will be something like http://localhost:5173).
-| Command | Info |
-| --- | --- |
-| `npm run dev` | Starts the development server |
-| `npm run build` | Builds the production version in the `dist` folder |
-| `npm run preview` | Runs a local preview of the production build |
-| `npm run lint` | Runs ESLint to check for syntax errors |
+then open http://localhost:8000.
+
+To publish it, upload the whole folder to any static host (GitHub Pages, Netlify, and so on).
 
 ## Project structure
 
 ```
-src/
-├── main.jsx               App entry point (mounts React, wraps in the router)
-├── App.jsx                Shared state (recipes, favorites, user) and all routes
-├── index.css              Tailwind import and global styles
-├── data/
-│   └── recipes.js         The starter recipes (edit these!)
-├── pages/                 One file per screen/route
-│   ├── Home.jsx           Hero, search, filters and the recipe grid   (/)
-│   ├── RecipeDetail.jsx   A single recipe                             (/recipe/:id)
-│   ├── AddRecipe.jsx      Form to add a recipe                        (/add-recipe)
-│   ├── Favorites.jsx      Favorited recipes                           (/favorites)
-│   ├── Profile.jsx        Profile and stats                           (/profile)
-│   ├── SignUp.jsx         Sign up form                                (/signup)
-│   └── Login.jsx          Log in form                                 (/login)
-├── components/            Reusable pieces used across pages
-│   ├── NavBar.jsx
-│   ├── Hero.jsx
-│   ├── RecipeCard.jsx
-│   └── RevealOnScroll.jsx Fade-in animation wrapper
-└── assets/                Images imported by the code (hero background, logo)
-public/
-└── ImagesForRecipe/       Photos for the starter recipes
+index.html            Home: hero, search, filters and the recipe grid
+recipe.html           A single recipe, opened as recipe.html?id=recipe-1
+favorites.html        Favorited recipes
+add-recipe.html       Form to add a recipe
+profile.html          Profile and stats
+login.html            Log in form
+signup.html           Sign up form
+css/
+  styles.css          All styles
+js/
+  data.js             The starter recipes (edit these)
+  store.js            Saving and loading (recipes, favorites, user) in localStorage
+  ui.js               Small DOM helper, recipe card, scroll-reveal animation
+  navbar.js           Draws the navbar on every page
+  home.js             Search and filters
+  favorites.js        Favorites page
+  recipe.js           Recipe page
+  add-recipe.js       Add recipe form and photo handling
+  profile.js          Profile page and name editing
+  login.js            Log in form
+  signup.js           Sign up form
+images/
+  recipes/            Photos for the starter recipes
+  hero.jpg            Background photo
+  logo.svg, favicon.svg, default-recipe.png
+fonts/                Caveat, the handwritten font
+screenshots/          Images used in this README
 ```
 
-`pages/` holds components that are a whole screen tied to a URL. `components/` holds smaller pieces reused inside pages.
+Every page loads the same four shared scripts first (`data.js`, `store.js`, `ui.js`, `navbar.js`) and then its own script. The scripts are plain classic scripts, not modules, so the site also works when you open the files directly from your computer.
 
-## How the data flows
+## How it works
 
-The App.jsx file holds the shared state (recipes, favorites, user) and feeds it to the pages as props, along with functions that 
-can modify it (add a recipe, toggle a favorite, log in or out). The Home and Favorites both read from the same recipes and 
-favorites, which is why hearting a card on one page will reflect on the other.
+`store.js` is the only file that talks to `localStorage`. It keeps four things under the `relishing-roots:` prefix: the recipes you add, your favorites, the logged-in user and the profile name. The starter recipes are never copied there, they always come from `data.js`, so editing that file changes them immediately.
+
+Favorites are saved by recipe id, so two recipes with the same title never get mixed up.
+
+The scroll animation lives in `ui.js`. Anything with the `reveal` class starts faded out and slightly lowered, and fades in the first time it scrolls into view. Cards that stay on screen while you filter do not animate again, and visitors who prefer reduced motion get no animation at all.
 
 ## Editing the starter recipes
 
-Open the file src/data/recipes.js. Each recipe holds an image, category, title, description and story. 
-The ingredients and steps for each starter recipe are in the details object near the bottom of that file, keyed by recipe title. 
-Those are sample versions, so you should replace them with your family's real ones.
+Open `js/data.js`. Each recipe has an `id`, an image, a category, a title, a description, a story, and lists of ingredients and steps. Keep every `id` unique.
 
-To add a photo to a starter recipe, copy the image into public/ImagesForRecipe/ , then reference it as 
-/ImagesForRecipe/YourFile.jpg (start the path with a `/`, so the photo also shows on recipe pages). 
-We recommend keeping photos at around 900px wide and under about 150 KB in size -- larger images can cause lag when scrolling.
+To use your own photo, put it in `images/recipes/` and point the recipe's `image` at it, for example `images/recipes/MyDish.jpg`. Resize photos to about 1200px wide first. Phone photos are often 4000px or more, which makes scrolling slow. A tool like Squoosh does it in a few clicks.
 
 ## Limitations
 
-None of the data is stored. Your favorite recipes, recipes that you added, and your log in info will all be erased once you refresh the page. Also, any recipe you add will show "Recipe not found" if you refresh the page while viewing the recipe.
-Photos you upload are only stored in the browser for the session they are uploaded in.
-Sign up and Log in is all fake. It will take any email and password you put in and will not save it. The email you see when you log in is whatever email you signed up with, but you can type in any email and it'll still work. There is no real log in system or accounts.
-Favorites are synced by title. It'll see any two recipes with the same title as the same recipe. It will have the same favorited status and everything. So just be careful not to have two recipes with the same title.
+- Data lives in this browser only. It will not appear on another device or in another browser, and clearing the site data for the page erases it.
+- A photo you upload in the form is shrunk to at most 900px and stored in the browser, which has about 5 MB of space. If it fills up, the form tells you the recipe could not be saved.
+- Sign up and log in are simulated. Any email and password work, nothing is checked, and the name is whatever you typed or the first part of the email.
+- There is no way yet to edit or delete a recipe you added, other than clearing the site data.
 
-## Next step
+## Next steps
 
-- A backend and database for recipes, favorites and accounts to persist (or `localStorage` as a simpler first step)
-- Real authentication
-- Edit and delete for recipes you've added
-- Filter pills for "Comfort" and "Holiday" categories (recipes only show up under "All" now)
+- Edit and delete for your own recipes
+- A real backend and real accounts
+- Filter pills for the Comfort and Holiday categories (those recipes only show under All for now)

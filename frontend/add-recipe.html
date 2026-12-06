@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add a Recipe · Relishing Roots</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/navbar.js" defer></script>
+  <script src="js/add-recipe.js" defer></script>
+</head>
+<body data-page="add-recipe">
+  <div class="site-bg" aria-hidden="true"></div>
+  <header id="site-header"></header>
+  <main class="page page--center">
+    <div class="panel form-panel">
+      <h1 class="form-title">Add a Recipe</h1>
+      <form class="form" id="recipe-form">
+        <label class="field">
+          <span class="field__label">Title</span>
+          <input class="control" type="text" name="title" required>
+        </label>
+        <label class="field">
+          <span class="field__label">Category</span>
+          <select class="control" name="category"><option value="Breakfast">Breakfast</option><option value="Dinner">Dinner</option><option value="Dessert">Dessert</option><option value="Seasonal">Seasonal</option><option value="Comfort">Comfort</option><option value="Holiday">Holiday</option></select>
+        </label>
+        <label class="field">
+          <span class="field__label">Description</span>
+          <textarea class="control" name="description" rows="2"></textarea>
+        </label>
+        <label class="field">
+          <span class="field__label">Story</span>
+          <textarea class="control" name="story" rows="2"></textarea>
+        </label>
+        <label class="field">
+          <span class="field__label">Ingredients (one per line)</span>
+          <textarea class="control" name="ingredients" rows="4"></textarea>
+        </label>
+        <label class="field">
+          <span class="field__label">Steps (one per line)</span>
+          <textarea class="control" name="steps" rows="4"></textarea>
+        </label>
+        <div class="field">
+          <span class="field__label">Photo</span>
+          <div class="photo-row">
+            <label class="file-button">
+              <input class="visually-hidden" id="photo" type="file" accept="image/*">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span>Add photo</span>
+            </label>
+            <span class="photo-name" id="photo-name"></span>
+          </div>
+        </div>
+        <img class="photo-preview" id="photo-preview" alt="Preview of the selected photo" hidden>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button class="btn btn--primary btn--md form__submit" type="submit">Add Recipe</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+(() => {
+  const view = document.getElementById('recipe-view');
+  const recipe = findRecipe(new URLSearchParams(location.search).get('id'));
+
+  function renderNotFound() {
+    document.title = 'Recipe not found · Relishing Roots';
+    view.className = 'page page--center page--centered-text';
+    view.replaceChildren(
+      el(
+        'div',
+        { class: 'panel not-found' },
+        el('h1', { class: 'script-title' }, 'Recipe not found'),
+        el('p', { class: 'not-found__text' }, "That recipe doesn't exist."),
+        el('a', { class: 'btn btn--primary btn--md not-found__link', href: 'index.html' }, 'Back to all recipes')
+      )
+    );
+  }
+
+  function section(title, listTag, items) {
+    return el(
+      'section',
+      { class: 'detail__section' },
+      el('h2', null, title),
+      el(listTag, { class: `detail__list detail__list--${listTag}` }, items.map((item) => el('li', null, item)))
+    );
+  }
+
+  function renderRecipe() {
+    document.title = `${recipe.title} · Relishing Roots`;
+
+    const favoriteButton = el('button', { class: 'detail__favorite', type: 'button' });
+    function paintFavorite() {
+      const active = isFavorite(recipe.id);
+      favoriteButton.textContent = active ? 'Remove from favorites' : 'Save to favorites';
+      favoriteButton.classList.toggle('is-active', active);
+    }
+    paintFavorite();
+    favoriteButton.addEventListener('click', () => {
+      toggleFavorite(recipe.id);
+      paintFavorite();
+    });
+
+    const hasIngredients = recipe.ingredients && recipe.ingredients.length > 0;
+    const hasSteps = recipe.steps && recipe.steps.length > 0;
+
+    view.replaceChildren(
+      el(
+        'div',
+        { class: 'detail' },
+        el('a', { class: 'detail__back', href: 'index.html' }, '\u2190 Back to all recipes'),
+        el(
+          'article',
+          { class: 'detail__card' },
+          el(
+            'div',
+            { class: 'detail__media' },
+            el('img', { class: 'detail__image', src: recipe.image, alt: recipe.title }),
+            el('span', { class: 'detail__tag' }, recipe.category)
+          ),
+          el(
+            'div',
+            { class: 'detail__header' },
+            el(
+              'div',
+              null,
+              el('h1', { class: 'script-title' }, recipe.title),
+              el('p', { class: 'detail__description' }, recipe.description)
+            ),
+            favoriteButton
+          ),
+          recipe.story && el('p', { class: 'detail__story' }, `"${recipe.story}"`),
+          hasIngredients && section('Ingredients', 'ul', recipe.ingredients),
+          hasSteps && section('Steps', 'ol', recipe.steps),
+          !hasIngredients && !hasSteps &&
+            el('p', { class: 'detail__empty' }, 'No ingredients or steps were added for this recipe.')
+        )
+      )
+    );
+  }
+
+  if (recipe) {
+    renderRecipe();
+  } else {
+    renderNotFound();
+  }
+})();

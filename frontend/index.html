@@ -1,16 +1,44 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet" />
-    <title>Relishing Roots</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relishing Roots</title>
+  <meta name="description" content="A recipe site for family dishes and the stories behind them.">
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/navbar.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body data-page="home">
+  <div class="site-bg" aria-hidden="true"></div>
+  <header id="site-header"></header>
+  <main>
+    <div class="reveal">
+      <section class="hero">
+        <h1 class="hero__title">Recipe with <span>memory</span>,<br>flavor &amp; meaning.</h1>
+        <p class="hero__tagline">Every recipe, every story, all in one place</p>
+        <a class="btn btn--primary btn--lg hero__cta" href="add-recipe.html">+ Add your first recipe</a>
+        <div class="hero__tools">
+          <form class="search" id="search-form" role="search">
+            <input class="search__input" id="search-input" type="text" placeholder="What are you looking for?" aria-label="Search recipes" autocomplete="off">
+            <button class="search__button" type="submit">Search</button>
+          </form>
+          <div class="filters">
+            <button class="filter is-active" type="button" data-filter="All" aria-pressed="true">All</button>
+            <button class="filter" type="button" data-filter="Breakfast" aria-pressed="false">Breakfast</button>
+            <button class="filter" type="button" data-filter="Dinner" aria-pressed="false">Dinner</button>
+            <button class="filter" type="button" data-filter="Dessert" aria-pressed="false">Dessert</button>
+            <button class="filter" type="button" data-filter="Seasonal" aria-pressed="false">Seasonal</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="recipes recipes--home" id="recipe-list"></div>
+  </main>
+</body>
 </html>
