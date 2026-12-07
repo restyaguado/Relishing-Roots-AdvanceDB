@@ -1,4 +1,6 @@
-function renderNavbar() {
+import { getUser, getProfileName, logout, onChange, friendlyError } from './store.js';
+import { el } from './ui.js';
+export function renderNavbar() {
   const page = document.body.dataset.page;
   const user = getUser();
   const showLogo = page !== 'login' && page !== 'signup';
@@ -18,10 +20,7 @@ function renderNavbar() {
           {
             class: 'btn btn--primary navbar__button',
             type: 'button',
-            onclick: () => {
-              logout();
-              location.reload();
-            },
+            onclick: async () => { try { await logout(); location.href='index.html'; } catch(error) { alert(friendlyError(error)); } },
           },
           'Log out'
         ),
@@ -54,3 +53,4 @@ function renderNavbar() {
 }
 
 renderNavbar();
+onChange(renderNavbar);

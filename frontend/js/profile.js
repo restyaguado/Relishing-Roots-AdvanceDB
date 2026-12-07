@@ -1,3 +1,5 @@
+import { getUser, getProfileName, getSavedRecipes, getFavorites, getRecipes, setProfileName, onChange, getSessions, currentSessionId, revokeDevice, friendlyError, hasLegacyData, exportLegacyData } from './store.js';
+import { el, recipeUrl } from './ui.js';
 (() => {
   const card = document.getElementById('profile-card');
   const stats = document.getElementById('stats');
@@ -37,13 +39,11 @@
       'form',
       {
         class: 'profile__editor',
-        onsubmit: (event) => {
+        onsubmit: async (event) => {
           event.preventDefault();
           const trimmed = input.value.trim();
-          if (trimmed) setProfileName(trimmed);
-          editing = false;
-          render();
-          renderNavbar();
+          if (!trimmed) return;
+          try { await setProfileName(trimmed); editing = false; render(); } catch(error) { alert(friendlyError(error)); }
         },
       },
       input,
@@ -78,7 +78,7 @@
     } else {
       nameBlock.push(
         el('h1', { class: 'script-title script-title--spaced' }, name),
-        el(
+        user && el(
           'button',
           {
             class: 'profile__edit',
@@ -110,5 +110,18 @@
     renderStats();
   }
 
-  render();
+  const sessionPanel=document.getElementById('sessions-panel');
+  const minePanel=document.getElementById('my-recipes-panel');
+  function renderExtras(){
+    const user=getUser();sessionPanel.hidden=!user&&!hasLegacyData();minePanel.hidden=!user;
+    const current=currentSessionId();
+    sessionPanel.replaceChildren(
+      user && el('h2',null,'Active devices'),
+      user && (getSessions().length ? el('div',null,getSessions().map(s=>el('div',{class:'session-row'},el('span',null,s.device+(s.id===current?' (this device)':'')),s.id!==current&&el('button',{class:'btn btn--light btn--sm',type:'button',onclick:async()=>{try{await revokeDevice(s.id);}catch(error){alert(friendlyError(error));}}},'Sign out')))) : el('p',null,'No active device records yet.')),
+      hasLegacyData() && el('div',null,el('p',null,'Local data from the older website is still on this browser.'),el('button',{class:'btn btn--light btn--sm',type:'button',onclick:exportLegacyData},'Download local backup'))
+    );
+    minePanel.replaceChildren(el('h2',null,'My recipes'),...getSavedRecipes().map(r=>el('div',{class:'session-row'},el('a',{href:recipeUrl(r.id)},r.title),el('span',null,r.visibility==='private'?'Only me':'Everyone'))));
+  }
+  onChange(()=>{if(!getUser())editing=false;if(!editing)render();else renderStats();renderExtras();});
+  render();renderExtras();
 })();

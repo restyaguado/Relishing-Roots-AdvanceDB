@@ -1,101 +1,85 @@
-(() => {
-  const DEFAULT_IMAGE = 'images/default-recipe.png';
-  const MAX_IMAGE_SIZE = 900;
-
-  const form = document.getElementById('recipe-form');
-  const photoInput = document.getElementById('photo');
-  const photoName = document.getElementById('photo-name');
-  const preview = document.getElementById('photo-preview');
-  const errorMessage = document.getElementById('form-error');
-
-  let pendingImage = Promise.resolve(null);
-
-  function toLines(text) {
-    return text
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(Boolean);
-  }
-
-  function readImage(file) {
-    return new Promise((resolve, reject) => {
-      const objectUrl = URL.createObjectURL(file);
-      const image = new Image();
-
-      image.onload = () => {
-        const scale = Math.min(1, MAX_IMAGE_SIZE / Math.max(image.width, image.height));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(image.width * scale);
-        canvas.height = Math.round(image.height * scale);
-        const context = canvas.getContext('2d');
-        context.fillStyle = '#fff';
-        context.fillRect(0, 0, canvas.width, canvas.height);
-        context.drawImage(image, 0, 0, canvas.width, canvas.height);
-        URL.revokeObjectURL(objectUrl);
-        resolve(canvas.toDataURL('image/jpeg', 0.8));
-      };
-
-      image.onerror = () => {
-        URL.revokeObjectURL(objectUrl);
-        reject(new Error('unreadable image'));
-      };
-
-      image.src = objectUrl;
-    });
-  }
-
-  function showError(message) {
-    errorMessage.textContent = message;
-    errorMessage.hidden = !message;
-  }
-
-  photoInput.addEventListener('change', () => {
-    const file = photoInput.files[0];
-    showError('');
-
-    if (!file) {
-      photoName.textContent = '';
-      preview.hidden = true;
-      pendingImage = Promise.resolve(null);
-      return;
+import { addRecipe, editRecipe, getAccountScope, getSavedRecipes, isReady, onChange, friendlyError, compressRecipeImage } from './store.js';
+const form = document.getElementById('recipe-form');
+const access = document.getElementById('recipe-access');
+const message = document.getElementById('recipe-access-message');
+const loginLink = document.getElementById('recipe-login-link');
+const photo = document.getElementById('photo');
+const photoName = document.getElementById('photo-name');
+const preview = document.getElementById('photo-preview');
+const error = document.getElementById('form-error');
+const button = form.querySelector('[type=submit]');
+const id = new URLSearchParams(location.search).get('id');
+let pendingImage = Promise.resolve(null), imageError = false, busy = false, loaded = false, imageRun = 0, scope = null, submitRun = 0;
+function showError(text) { error.textContent = text; error.hidden = !text; }
+function clearDraft() {
+  ++imageRun;
+  ++submitRun;
+  form.reset();
+  photoName.textContent = '';
+  preview.removeAttribute('src');
+  preview.hidden = true;
+  pendingImage = Promise.resolve(null);
+  imageError = busy = loaded = false;
+  showError('');
+}
+function update() {
+  const nextScope = getAccountScope();
+  if (nextScope !== scope) { clearDraft(); scope = nextScope; }
+  const r = scope !== null && id ? getSavedRecipes().find(row => row.id === id) : null;
+  if (id && !r && loaded) clearDraft();
+  if (id && r && !loaded) {
+    for (const field of ['title','category','description','story','visibility','ingredients','steps']) {
+      form.elements[field].value = Array.isArray(r[field]) ? r[field].join('\n') : r[field] || '';
     }
-
-    photoName.textContent = file.name;
-    pendingImage = readImage(file)
-      .then((dataUrl) => {
-        preview.src = dataUrl;
-        preview.hidden = false;
-        return dataUrl;
-      })
-      .catch(() => {
-        preview.hidden = true;
-        showError('That file could not be read as an image.');
-        return null;
-      });
+    preview.src = r.image;
+    preview.hidden = false;
+    loaded = true;
+  }
+  const allowed = scope !== null && (!id || loaded);
+  form.hidden = !allowed;
+  access.hidden = allowed;
+  loginLink.hidden = scope !== null || !isReady();
+  message.textContent = !isReady() ? 'Checking your account…' : scope === null ? 'Please log in to add or edit a recipe.' : 'This recipe is unavailable or you do not have permission to edit it.';
+  document.querySelector('.form-title').textContent = id ? 'Edit Recipe' : 'Add a Recipe';
+  button.textContent = id ? 'Save Changes' : 'Add Recipe';
+  for (const control of form.querySelectorAll('input, select, textarea, button')) control.disabled = !allowed || busy;
+}
+onChange(update);
+update();
+photo.addEventListener('change', () => {
+  if (scope === null || getAccountScope() !== scope || busy || form.hidden) return;
+  const run = ++imageRun;
+  const file = photo.files[0];
+  showError('');
+  imageError = false;
+  photoName.textContent = file?.name || '';
+  if (!file) { pendingImage = Promise.resolve(null); preview.hidden = true; return; }
+  pendingImage = compressRecipeImage(file).then(data => {
+    if (run === imageRun) { preview.src = data; preview.hidden = false; }
+    return data;
+  }).catch(e => {
+    if (run === imageRun) { imageError = true; preview.hidden = true; showError(friendlyError(e)); }
+    return null;
   });
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const title = data.get('title').trim();
-    if (!title) return;
-
+});
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const account = getAccountScope();
+  if (account === null || account !== scope || busy || form.hidden || button.disabled) return;
+  const data = Object.fromEntries(new FormData(form));
+  const run = ++submitRun;
+  busy = true;
+  update();
+  showError('');
+  try {
     const image = await pendingImage;
-    const saved = addRecipe({
-      image: image || DEFAULT_IMAGE,
-      category: data.get('category'),
-      title,
-      description: data.get('description').trim(),
-      story: data.get('story').trim(),
-      ingredients: toLines(data.get('ingredients')),
-      steps: toLines(data.get('steps')),
-    });
-
-    if (!saved) {
-      showError('The recipe could not be saved. Browser storage is full, try a smaller photo.');
-      return;
-    }
-
-    location.href = 'index.html';
-  });
-})();
+    if (run !== submitRun || account !== getAccountScope()) return;
+    if (imageError) throw new Error('Choose a valid photo before saving.');
+    const recipeId = id ? (await editRecipe(id, data, image), id) : await addRecipe(data, image);
+    if (run === submitRun && account === getAccountScope()) location.href = 'recipe.html?id=' + encodeURIComponent(recipeId);
+  } catch (e) {
+    if (run === submitRun) showError(imageError ? 'Choose a valid photo before saving.' : friendlyError(e));
+  } finally {
+    if (run === submitRun) { busy = false; update(); }
+  }
+});

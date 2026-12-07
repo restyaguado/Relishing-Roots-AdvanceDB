@@ -1007,3 +1007,11 @@ h2 {
 .not-found__link {
   margin-top: 1.5rem;
 }
+
+.connection-status { margin: 0 auto; padding: .65rem 1rem; text-align: center; background: #fff5df; color: #583a18; }
+.connection-status[hidden], .session-panel[hidden] { display: none; }
+.session-panel { width: min(100%, 680px); margin: 1rem auto; padding: 1.25rem; text-align: left; }
+.session-panel h2 { margin: 0 0 .75rem; font-size: 1.2rem; }
+.session-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .6rem 0; border-bottom: 1px solid #ded7cb; }
+.recipe-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin: .75rem 0; }
+button:disabled { opacity: .6; cursor: not-allowed; }

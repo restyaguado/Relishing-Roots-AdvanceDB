@@ -1,6 +1,9 @@
+import { findRecipe, isFavorite, toggleFavorite, onChange, getUser, removeRecipe, friendlyError, isReady } from './store.js';
+import { el } from './ui.js';
 (() => {
   const view = document.getElementById('recipe-view');
-  const recipe = findRecipe(new URLSearchParams(location.search).get('id'));
+  const id = new URLSearchParams(location.search).get('id');
+  let recipe;
 
   function renderNotFound() {
     document.title = 'Recipe not found · Relishing Roots';
@@ -35,9 +38,8 @@
       favoriteButton.classList.toggle('is-active', active);
     }
     paintFavorite();
-    favoriteButton.addEventListener('click', () => {
-      toggleFavorite(recipe.id);
-      paintFavorite();
+    favoriteButton.addEventListener('click', async () => {
+      favoriteButton.disabled=true; try { await toggleFavorite(recipe.id); paintFavorite(); } catch(error) { alert(friendlyError(error)); } finally { favoriteButton.disabled=false; }
     });
 
     const hasIngredients = recipe.ingredients && recipe.ingredients.length > 0;
@@ -68,6 +70,8 @@
             ),
             favoriteButton
           ),
+          getUser()?.uid === recipe.ownerId && el('div', {class:'recipe-actions'}, el('a',{class:'btn btn--light btn--sm',href:'add-recipe.html?id='+encodeURIComponent(recipe.id)},'Edit recipe'),el('button',{class:'btn btn--light btn--sm',type:'button',onclick:async()=>{if(!confirm('Delete this recipe?'))return;try{await removeRecipe(recipe.id);location.href='index.html';}catch(error){alert(friendlyError(error));}}},'Delete recipe')),
+          recipe.visibility === 'private' && el('p',{class:'notice'},'Private recipe — only you can see it.'),
           recipe.story && el('p', { class: 'detail__story' }, `"${recipe.story}"`),
           hasIngredients && section('Ingredients', 'ul', recipe.ingredients),
           hasSteps && section('Steps', 'ol', recipe.steps),
@@ -78,9 +82,6 @@
     );
   }
 
-  if (recipe) {
-    renderRecipe();
-  } else {
-    renderNotFound();
-  }
+  function render(){ recipe=findRecipe(id); if(recipe) renderRecipe(); else if(isReady()) renderNotFound(); else view.replaceChildren(el('p',{class:'notice'},'Connecting to Firebase…')); }
+  onChange(render); render();
 })();

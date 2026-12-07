@@ -1,0 +1,5 @@
+import {liveAdmin,deleteApp,confirm,projectId} from './admin-target.mjs';
+import {getAuth} from 'firebase-admin/auth';
+import {getDatabase} from 'firebase-admin/database';
+const [uid,...args]=process.argv.slice(2);if(!uid||!/^[A-Za-z0-9_-]{1,128}$/.test(uid)||!confirm(args))throw Error(`Usage: npm run revoke:account -- UID --project=${projectId} --confirm`);
+const app=liveAdmin();try{const auth=getAuth(app),db=getDatabase(app);await auth.revokeRefreshTokens(uid);const user=await auth.getUser(uid);const cutoff=Math.floor(Date.parse(user.tokensValidAfterTime)/1000);if(!Number.isSafeInteger(cutoff)||cutoff<=0)throw Error('Invalid revocation timestamp');await db.ref(`sessionRevocations/${uid}`).transaction(old=>({minAuthTime:Math.max(old?.minAuthTime||0,cutoff),updatedAt:Date.now()}));const sessions=(await db.ref(`sessions/${uid}`).get()).val()||{};const changes={};for(const [sid,s] of Object.entries(sessions))if(s.authTime<=cutoff)changes[`${sid}/revoked`]=true;if(Object.keys(changes).length)await db.ref(`sessions/${uid}`).update(changes);console.log('Account refresh tokens revoked and old sessions blocked.');}finally{await deleteApp(app);}

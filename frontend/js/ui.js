@@ -1,7 +1,8 @@
+import { isFavorite, toggleFavorite, friendlyError } from './store.js';
 const HEART_FILLED = '\u2665\uFE0E';
 const HEART_EMPTY = '\u2661';
 
-function el(tag, props, ...children) {
+export function el(tag, props, ...children) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(props || {})) {
     if (value == null || value === false) continue;
@@ -28,17 +29,17 @@ const revealObserver = new IntersectionObserver(
   { threshold: 0.15 }
 );
 
-function reveal(node) {
+export function reveal(node) {
   revealObserver.observe(node);
 }
 
 document.querySelectorAll('.reveal').forEach(reveal);
 
-function recipeUrl(id) {
+export function recipeUrl(id) {
   return `recipe.html?id=${encodeURIComponent(id)}`;
 }
 
-function createCard(recipe, onFavoriteChange) {
+export function createCard(recipe, onFavoriteChange) {
   const url = recipeUrl(recipe.id);
   const heart = el('button', { class: 'heart', type: 'button' });
 
@@ -48,10 +49,10 @@ function createCard(recipe, onFavoriteChange) {
   }
 
   paintHeart(isFavorite(recipe.id));
-  heart.addEventListener('click', () => {
-    const active = toggleFavorite(recipe.id);
-    paintHeart(active);
-    if (onFavoriteChange) onFavoriteChange(recipe, active);
+  heart.addEventListener('click', async () => {
+    heart.disabled = true;
+    try { const active = await toggleFavorite(recipe.id); paintHeart(active); if (onFavoriteChange) onFavoriteChange(recipe, active); }
+    catch(error) { alert(friendlyError(error)); } finally { heart.disabled = false; }
   });
 
   return el(
@@ -81,7 +82,7 @@ function createCard(recipe, onFavoriteChange) {
   );
 }
 
-function renderCards(container, recipes, previousIds, onFavoriteChange) {
+export function renderCards(container, recipes, previousIds, onFavoriteChange) {
   const wrappers = recipes.map((recipe) => {
     const alreadyShown = previousIds.has(recipe.id);
     return el(
@@ -95,7 +96,7 @@ function renderCards(container, recipes, previousIds, onFavoriteChange) {
   return new Set(recipes.map((recipe) => recipe.id));
 }
 
-function nameFromEmail(email) {
+export function nameFromEmail(email) {
   const prefix = email.trim().split('@')[0];
   return prefix.charAt(0).toUpperCase() + prefix.slice(1);
 }

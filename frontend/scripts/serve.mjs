@@ -1,0 +1,12 @@
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+await import('./build.mjs');
+const root=resolve('dist');
+const port=Number(process.env.PORT || 3000);
+const config=JSON.parse(await readFile('firebase.json','utf8'));
+const headers=Object.fromEntries(config.hosting.headers[0].headers.map(h=>[h.key,h.value]));
+headers['Content-Security-Policy']=headers['Content-Security-Policy'].replace('connect-src ', 'connect-src http://127.0.0.1:9099 http://127.0.0.1:9000 ws://127.0.0.1:9000 ');
+headers['Content-Security-Policy']=headers['Content-Security-Policy'].replace('script-src ', 'script-src http://127.0.0.1:9000 ').replace('frame-src ', 'frame-src http://127.0.0.1:9000 ');
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2'};
+createServer(async(req,res)=>{try{const u=new URL(req.url,'http://localhost');const name=decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname);const f=resolve(root,'.'+name);if(!f.startsWith(root+sep)) throw Error();const data=await readFile(f);res.writeHead(200,{...headers,'Content-Type':types[extname(f)]||'application/octet-stream'});res.end(data);}catch{res.writeHead(404);res.end('Not found');}}).listen(port,'127.0.0.1',()=>console.log(`http://localhost:${port}`));

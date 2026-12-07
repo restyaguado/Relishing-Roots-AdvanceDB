@@ -1,0 +1,23 @@
+import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { resolve } from 'node:path';
+import {readProjectConfig,verifyTarget} from './project-config.mjs';
+const config = readProjectConfig();
+verifyTarget(config);
+const {firebaseConfig, useEmulators, appCheckSiteKey}=config;
+const project=firebaseConfig.projectId;
+if (process.argv[2] !== `--project=${project}` || process.argv[3] !== '--confirm' || process.argv.length !== 4) throw Error(`Usage: npm run deploy:verified -- --project=${project} --confirm`);
+if (useEmulators) throw Error('Disable emulator mode before deploying.');
+const npmCli = process.env.npm_execpath;
+if (!npmCli) throw Error('Run using npm run deploy:verified.');
+const run = (path, args) => {
+  const result = spawnSync(process.execPath, [path, ...args], { stdio: 'inherit' });
+  if (result.error) throw result.error;
+  if (result.status !== 0) process.exit(result.status || 1);
+};
+run(npmCli, ['run','verify']);
+if (!appCheckSiteKey) console.warn('App Check is not configured. Complete App Check and live checks before inviting users.');
+const cliDir = resolve('node_modules/firebase-tools');
+const cli = JSON.parse(readFileSync(resolve(cliDir,'package.json'),'utf8'));
+const bin = typeof cli.bin === 'string' ? cli.bin : cli.bin.firebase;
+run(resolve(cliDir,bin), ['deploy','--project',project,'--only','database,hosting']);

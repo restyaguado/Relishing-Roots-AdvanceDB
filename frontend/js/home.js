@@ -1,3 +1,5 @@
+import { getRecipes, getFavorites, onChange } from './store.js';
+import { el, renderCards } from './ui.js';
 (() => {
   const list = document.getElementById('recipe-list');
   const form = document.getElementById('search-form');
@@ -41,5 +43,6 @@
   input.addEventListener('input', render);
   form.addEventListener('submit', (event) => event.preventDefault());
 
+  onChange(render);
   render();
 })();

@@ -1,4 +1,4 @@
-const starterRecipes = [
+export const starterRecipes = [
   {
     id: 'recipe-1',
     image: 'images/recipes/MangoStickyRice.jpg',

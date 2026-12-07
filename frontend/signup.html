@@ -6,25 +6,22 @@
   <title>Sign up · Relishing Roots</title>
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
-  <script src="js/data.js" defer></script>
-  <script src="js/store.js" defer></script>
-  <script src="js/ui.js" defer></script>
-  <script src="js/navbar.js" defer></script>
-  <script src="js/signup.js" defer></script>
+  <script type="module" src="js/main.js"></script>
 </head>
 <body data-page="signup">
   <div class="site-bg" aria-hidden="true"></div>
   <header id="site-header"></header>
+  <p class="connection-status" id="connection-status" role="status" hidden></p>
   <main class="page page--center">
     <div class="panel auth">
       <div class="auth__header">
         <img class="auth__logo" src="images/logo.svg" alt="Relishing Roots logo">
         <h1 class="script-title script-title--spaced">Join Relishing Roots</h1>
       </div>
-      <form class="form auth__form" id="signup-form">
+      <form class="form auth__form" id="signup-form" method="post">
         <label class="field">
           <span class="field__label">Name</span>
-          <input class="control" type="text" name="name" autocomplete="name" required>
+          <input class="control" type="text" name="name" maxlength="30" autocomplete="name" required>
         </label>
         <label class="field">
           <span class="field__label">Email</span>
@@ -32,9 +29,10 @@
         </label>
         <label class="field">
           <span class="field__label">Password</span>
-          <input class="control" type="password" name="password" autocomplete="new-password" minlength="6" required>
+          <input class="control" type="password" name="password" autocomplete="new-password" minlength="8" required>
         </label>
-        <button class="btn btn--primary btn--md form__submit" type="submit">Create account</button>
+        <p class="form-error" id="auth-error" role="alert" hidden></p>
+        <button class="btn btn--primary btn--md form__submit" type="submit" disabled>Create account</button>
       </form>
       <p class="auth__footer">Already have an account? <a href="login.html">Log in</a></p>
     </div>

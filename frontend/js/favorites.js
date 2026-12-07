@@ -1,3 +1,5 @@
+import { getRecipes, getFavorites, onChange } from './store.js';
+import { el, renderCards } from './ui.js';
 (() => {
   const list = document.getElementById('favorites-list');
   let shownIds = new Set();
@@ -23,5 +25,6 @@
     });
   }
 
+  onChange(render);
   render();
 })();
