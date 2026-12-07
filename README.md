@@ -8,15 +8,16 @@ This is a frontend-only project. (see [Limitations](#limitations)).
 
 | Home | Recipe page |
 | --- | --- |
-| ![Home page](public/ScreenShots/Home.png) | ![Recipe page](public/ScreenShots/Recipe.png) |
+| ![Home page](./screenshots/Home.png) | ![Recipe page](./screenshots/Recipe.png) |
 
 | Favorites | Add a recipe |
 | --- | --- |
-| ![Favorites page](public/ScreenShots/Favorites.png) | ![Add recipe form](public/ScreenShots/AddRecipe.png) |
+| ![Favorites page](./screenshots/Favorites.png) | ![Add recipe form](./screenshots/AddRecipe.png) |
 
 | Profile | Mobile view |
 | --- | --- |
-| ![Profile page](public/ScreenShots/Profile.png) | ![Mobile view](public/ScreenShots/MobileView.png) |
+| ![Profile page](./screenshots/Profile.png) | ![Mobile view](./screenshots/MobileView.png) |
+
 
 ## Features
 
