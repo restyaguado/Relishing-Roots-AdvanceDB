@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Relishing Roots · Family recipes</title>
+  <meta name="description" content="Family recipes and the stories behind them. Search by the ingredients you already have.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="images/site-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/site-icon-32.png">
+  <link rel="apple-touch-icon" href="images/site-icon-180.png">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="modulepreload" href="js/store.js">
+  <link rel="modulepreload" href="js/ui.js">
+  <link rel="modulepreload" href="js/navbar.js">
+  <link rel="modulepreload" href="js/data.js">
+  <script src="js/pre-jump.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><nav class="navbar" aria-label="Main"><button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-menu"/></svg></button><a class="brand" href="index.html"><img src="images/logo.svg" alt="" width="40" height="40"><span>Relishing Roots</span></a><div class="nav-links"><a href="index.html" aria-current="page">Home</a><a href="index.html#recipes">Recipes</a><a href="favorites.html">Favorites</a><a href="pantry.html">My Pantry</a><a href="add-recipe.html">Add recipe</a></div><div class="nav-auth nav-auth--pending"><a class="btn btn--ghost btn--sm btn--login" href="login.html" aria-label="Log in"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-login"/></svg><span class="auth-label">Log in</span></a><a class="btn btn--primary btn--sm" href="signup.html">Sign up</a></div></nav></header>
+  <p class="connection-status" id="connection-status" role="status" hidden></p>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-in">
+        <h1 class="hero__title">Cook what your family has always cooked.</h1>
+        <p class="hero__lede">Recipes passed down at the stove, each with the story that came with it. Tell us what's in your kitchen and we'll find something to make.</p>
+        <form class="pantry" id="search-form" role="search">
+          <label class="visually-hidden" for="search-input">Ingredients you have, or a recipe name</label>
+          <div class="pantry__box">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#i-search"/></svg>
+            <input class="pantry__input" id="search-input" type="search" placeholder="I have garlic, rice, eggs…" autocomplete="off" enterkeyhint="search">
+            <button class="btn btn--primary" type="submit">Find recipes</button>
+          </div>
+          <div class="pantry__hint">
+            <span>Separate ingredients with commas. Try</span>
+            <button class="chip" type="button" data-try="garlic">garlic</button>
+            <button class="chip" type="button" data-try="mango">mango</button>
+            <button class="chip" type="button" data-try="rice, egg">rice, egg</button>
+          </div>
+        </form>
+      </div>
+      <div class="hero__art">
+        <img class="hero__photo" src="images/recipes/Adobo.webp" alt="A bowl of chicken adobo with rice" width="960" height="640" fetchpriority="high">
+        <p class="hero__note" aria-hidden="true">Every family has their own version. This one is ours.<small>Weekend Adobo</small></p>
+      </div>
+    </section>
+
+    <section id="recipes" aria-labelledby="recipes-heading">
+      <div class="section-head">
+        <h2 id="recipes-heading">All recipes</h2>
+        <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button class="filter" type="button" data-filter="All" aria-pressed="true">All</button>
+        <button class="filter" type="button" data-filter="Breakfast" aria-pressed="false">Breakfast</button>
+        <button class="filter" type="button" data-filter="Lunch" aria-pressed="false">Lunch</button>
+        <button class="filter" type="button" data-filter="Dinner" aria-pressed="false">Dinner</button>
+        <button class="filter" type="button" data-filter="Snack" aria-pressed="false">Snack</button>
+        <button class="filter" type="button" data-filter="Dessert" aria-pressed="false">Dessert</button>
+        <button class="filter" type="button" data-filter="Seasonal" aria-pressed="false">Seasonal</button>
+        <button class="filter" type="button" data-filter="Comfort" aria-pressed="false">Comfort</button>
+        <button class="filter" type="button" data-filter="Holiday" aria-pressed="false">Holiday</button>
+      </div>
+      <div class="grid" id="recipe-list"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div><span>Relishing Roots</span><span>Family recipes and the stories behind them</span><span class="site-footer__credits">© 2026 Resty Aguado, Christian Joseph Ingan &amp; Ryan Valencia</span></div></footer>
+  <script src="js/jump.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Add a recipe · Relishing Roots</title>
+  <meta name="description" content="Family recipes and the stories behind them. Search by the ingredients you already have.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="images/site-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/site-icon-32.png">
+  <link rel="apple-touch-icon" href="images/site-icon-180.png">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="modulepreload" href="js/store.js">
+  <link rel="modulepreload" href="js/ui.js">
+  <link rel="modulepreload" href="js/navbar.js">
+  <link rel="modulepreload" href="js/data.js">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="add-recipe">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><nav class="navbar" aria-label="Main"><button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-menu"/></svg></button><a class="brand" href="index.html"><img src="images/logo.svg" alt="" width="40" height="40"><span>Relishing Roots</span></a><div class="nav-links"><a href="index.html">Home</a><a href="index.html#recipes">Recipes</a><a href="favorites.html">Favorites</a><a href="pantry.html">My Pantry</a><a href="add-recipe.html" aria-current="page">Add recipe</a></div><div class="nav-auth nav-auth--pending"><a class="btn btn--ghost btn--sm btn--login" href="login.html" aria-label="Log in"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-login"/></svg><span class="auth-label">Log in</span></a><a class="btn btn--primary btn--sm" href="signup.html">Sign up</a></div></nav></header>
+  <p class="connection-status" id="connection-status" role="status" hidden></p>
+  <main id="main">
+    <header class="page-head">
+      <h1 class="form-title">Add a recipe</h1>
+      <p>Write it the way it was taught to you. You can edit it any time.</p>
+    </header>
+    <div class="access" id="recipe-access" role="status" hidden>
+      <p id="recipe-access-message">Please log in to add or edit a recipe.</p>
+      <div class="access__actions">
+        <a id="recipe-login-link" class="btn btn--primary" href="login.html?next=add-recipe.html">Log in to continue</a>
+        <a class="btn btn--outline" href="index.html">Back to recipes</a>
+      </div>
+    </div>
+    <form class="form-layout" id="recipe-form" hidden method="post">
+      <div class="form">
+        <fieldset class="form-group">
+          <legend>The basics</legend>
+          <label class="field">
+            <span class="field__label">Title</span>
+            <input class="control" type="text" name="title" maxlength="120" required placeholder="Enter your recipe">
+          </label>
+          <div class="form-row">
+            <label class="field">
+              <span class="field__label">Category</span>
+              <select class="control" name="category"><option value="Breakfast">Breakfast</option><option value="Lunch">Lunch</option><option value="Dinner">Dinner</option><option value="Snack">Snack</option><option value="Dessert">Dessert</option><option value="Seasonal">Seasonal</option><option value="Comfort">Comfort</option><option value="Holiday">Holiday</option></select>
+            </label>
+            <label class="field">
+              <span class="field__label">Who can see it</span>
+              <select class="control" name="visibility"><option value="public">Everyone</option><option value="private">Only me</option></select>
+            </label>
+          </div>
+          <label class="field">
+            <span class="field__label">Description</span>
+            <textarea class="control" name="description" maxlength="500" rows="2" placeholder="What it tastes like, when you make it"></textarea>
+          </label>
+          <label class="field">
+            <span class="field__label">The story behind it</span>
+            <textarea class="control control--hand" name="story" maxlength="1000" rows="3" placeholder="Who taught you, and when it shows up on the table"></textarea>
+          </label>
+        </fieldset>
+        <fieldset class="form-group">
+          <legend>Ingredients and steps</legend>
+          <label class="field">
+            <span class="field__label">Ingredients</span>
+            <textarea class="control" name="ingredients" rows="6" placeholder="Enter ingredients"></textarea>
+            <span class="field__hint">One per line, up to 30. These power the ingredient search.</span>
+          </label>
+          <label class="field">
+            <span class="field__label">Steps</span>
+            <textarea class="control" name="steps" rows="6" placeholder="Enter steps"></textarea>
+            <span class="field__hint">One step per line, in order.</span>
+          </label>
+        </fieldset>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="btn btn--primary btn--lg form__submit" type="submit" disabled>Add Recipe</button>
+          <a class="btn btn--ghost" href="index.html">Cancel</a>
+        </div>
+      </div>
+      <aside>
+        <span class="field__label photo-label">Photo</span>
+        <label class="photo-drop">
+          <input class="visually-hidden" id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#i-camera"/></svg>
+          <span>Add a photo<br><small class="field__hint">JPEG, PNG or WebP, up to 5 MB</small></span>
+          <img id="photo-preview" alt="Preview of the selected photo" hidden>
+        </label>
+        <p class="photo-name" id="photo-name"></p>
+      </aside>
+    </form>
+  </main>
+  <footer class="site-footer"><div><span>Relishing Roots</span><span>Family recipes and the stories behind them</span><span class="site-footer__credits">© 2026 Resty Aguado, Christian Joseph Ingan &amp; Ryan Valencia</span></div></footer>
+</body>
+</html>

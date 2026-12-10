@@ -1,0 +1,35 @@
+{
+  "name": "relishing-roots-advancedb",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/images.test.mjs tests/hash.test.mjs tests/session-policy.test.mjs tests/recipe-access.test.mjs tests/project-config.test.mjs",
+    "test:images": "node --test tests/images.test.mjs",
+    "test:rules": "firebase emulators:exec --only database --project demo-relishing-roots \"node --test tests/rules.test.mjs\"",
+    "emulators": "firebase emulators:start --project demo-relishing-roots",
+    "deploy:rules": "firebase deploy --only database",
+    "deploy:hosting": "npm run build && firebase deploy --only hosting",
+    "seed": "node scripts/seed.mjs",
+    "seed:admin": "node scripts/seed-admin.mjs",
+    "revoke:account": "node scripts/revoke-account.mjs",
+    "test:integration": "firebase emulators:exec --only auth,database --project demo-relishing-roots \"node --test tests/integration.test.mjs\"",
+    "verify": "npm run build && npm run check:build && npm test && npm run test:rules && npm run test:integration",
+    "deploy:verified": "node scripts/deploy-verified.mjs",
+    "check:build": "node scripts/check-build.mjs",
+    "migrate:firestore": "node scripts/migrate-firestore.mjs",
+    "audit:counts": "node scripts/audit-counts.mjs",
+    "configure": "node scripts/configure.mjs"
+  },
+  "devDependencies": {
+    "firebase": "13.4.0",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase-admin": "^14.5.1",
+    "firebase-tools": "^15.0.0"
+  },
+  "version": "2.1.0",
+  "engines": {
+    "node": ">=22"
+  }
+}

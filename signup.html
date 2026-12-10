@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Create account · Relishing Roots</title>
+  <meta name="description" content="Family recipes and the stories behind them. Search by the ingredients you already have.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="images/site-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/site-icon-32.png">
+  <link rel="apple-touch-icon" href="images/site-icon-180.png">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="modulepreload" href="js/store.js">
+  <link rel="modulepreload" href="js/ui.js">
+  <link rel="modulepreload" href="js/navbar.js">
+  <link rel="modulepreload" href="js/data.js">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="signup">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><nav class="navbar" aria-label="Main"><button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-menu"/></svg></button><a class="brand" href="index.html"><img src="images/logo.svg" alt="" width="40" height="40"><span>Relishing Roots</span></a><div class="nav-links"><a href="index.html">Home</a><a href="index.html#recipes">Recipes</a><a href="favorites.html">Favorites</a><a href="pantry.html">My Pantry</a><a href="add-recipe.html">Add recipe</a></div><div class="nav-auth nav-auth--pending"></div></nav></header>
+  <p class="connection-status" id="connection-status" role="status" hidden></p>
+  <main id="main">
+    <div class="auth">
+      <div class="auth__art" aria-hidden="true">
+        <img src="images/recipes/Panit.webp" alt="" width="960" height="640">
+        <p class="hero__note">Nothing in this house ever went to waste, especially not dessert.<small>Banana Fritters</small></p>
+      </div>
+      <div class="auth__panel">
+        <h1>Start your recipe box</h1>
+        <p>Save the dishes you grew up with and the stories behind them.</p>
+        <form class="form" id="signup-form" method="post" novalidate>
+          <label class="field">
+            <span class="field__label">Name</span>
+            <input class="control" type="text" name="name" maxlength="30" autocomplete="name" required>
+            <span class="field__hint">Shown on recipes you share. Up to 30 characters.</span>
+          </label>
+          <label class="field">
+            <span class="field__label">Email</span>
+            <input class="control" type="email" name="email" autocomplete="email" inputmode="email" required>
+          </label>
+          <div class="field">
+            <label class="field__label" for="signup-password">Password</label>
+            <div class="password">
+              <input class="control" id="signup-password" type="password" name="password" autocomplete="new-password" minlength="8" required>
+              <button type="button" data-reveal aria-label="Show password" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-eye"/></svg></button>
+            </div>
+            <span class="field__hint">At least 8 characters.</span>
+          </div>
+          <label class="check"><input type="checkbox" name="remember"><span>Keep me signed in on this device</span></label>
+          <p class="form-error" id="auth-error" role="alert" hidden></p>
+          <button class="btn btn--primary btn--lg" type="submit" disabled>Create account</button>
+        </form>
+        <p class="auth__footer">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div><span>Relishing Roots</span><span>Family recipes and the stories behind them</span><span class="site-footer__credits">© 2026 Resty Aguado, Christian Joseph Ingan &amp; Ryan Valencia</span></div></footer>
+</body>
+</html>
