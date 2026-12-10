@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Recipe · Relishing Roots</title>
+  <meta name="description" content="Family recipes and the stories behind them. Search by the ingredients you already have.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="images/site-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/site-icon-32.png">
+  <link rel="apple-touch-icon" href="images/site-icon-180.png">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="modulepreload" href="js/store.js">
+  <link rel="modulepreload" href="js/ui.js">
+  <link rel="modulepreload" href="js/navbar.js">
+  <link rel="modulepreload" href="js/data.js">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="recipe">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"><nav class="navbar" aria-label="Main"><button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-menu"/></svg></button><a class="brand" href="index.html"><img src="images/logo.svg" alt="" width="40" height="40"><span>Relishing Roots</span></a><div class="nav-links"><a href="index.html">Home</a><a href="index.html#recipes">Recipes</a><a href="favorites.html">Favorites</a><a href="pantry.html">My Pantry</a><a href="add-recipe.html">Add recipe</a></div><div class="nav-auth nav-auth--pending"><a class="btn btn--ghost btn--sm btn--login" href="login.html" aria-label="Log in"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-login"/></svg><span class="auth-label">Log in</span></a><a class="btn btn--primary btn--sm" href="signup.html">Sign up</a></div></nav></header>
+  <p class="connection-status" id="connection-status" role="status" hidden></p>
+  <main id="main">
+    <div id="recipe-view"></div>
+  </main>
+  <footer class="site-footer"><div><span>Relishing Roots</span><span>Family recipes and the stories behind them</span><span class="site-footer__credits">© 2026 Resty Aguado, Christian Joseph Ingan &amp; Ryan Valencia</span></div></footer>
+</body>
+</html>
